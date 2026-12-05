@@ -18,7 +18,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fffbeb,#16110a);--ink:light-dark(#0f172a,#fdf3e1);--mute:light-dark(#475569,#cdbfa8);
 --amber:light-dark(#f59e0b,#3a2706);--amberInk:light-dark(#0f172a,#fde9c2);--deep:light-dark(#b45309,#f59e0b);
---green:light-dark(#059669,#34d399);--onGreen:light-dark(#ffffff,#052e22);
+--green:light-dark(#047857,#34d399);--frame:light-dark(#0f172a,#6b5330);--onGreen:light-dark(#ffffff,#052e22);
 --card:light-dark(#ffffff,#221a10);--line:light-dark(#f3e3c9,#3b2d1a);--track:light-dark(#fde7b0,#4a3410);
 --shadow:light-dark(rgba(146,64,14,.18),rgba(0,0,0,.5));--hi:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.06))}
 :root[data-theme=light]{color-scheme:light}
@@ -52,11 +52,14 @@ nav ul a{display:block;padding:10px 12px;border-radius:12px;text-decoration:none
 nav ul a:hover{background:color-mix(in srgb,var(--amberInk) 10%,transparent)}
 /* hero */
 .hero{background:var(--amber);color:var(--amberInk);padding-bottom:0}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.top p{font-size:19px;max-width:34em;margin-top:16px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-.stage{position:relative;margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:end}
-.board{background:var(--card);border:3px solid var(--ink);border-bottom:0;border-radius:28px 28px 0 0;padding:28px 28px 26px;box-shadow:inset 0 3px 0 var(--hi)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-areas:"intro phone" "board phone";gap:clamp(28px,4vw,44px) clamp(32px,4vw,56px)}
+.intro{grid-area:intro;align-self:center}
+.intro p{font-size:19px;max-width:34em;margin-top:16px}
+.intro .ctas{margin-top:28px}
+.board{grid-area:board;align-self:end}
+.phone{grid-area:phone;align-self:end}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.board{background:var(--card);border:3px solid var(--frame);border-bottom:0;border-radius:28px 28px 0 0;padding:28px 28px 26px;box-shadow:inset 0 3px 0 var(--hi)}
 .board header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px;color:var(--ink)}
 .board header>span{color:var(--mute);font-size:15px}
 .rows{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:26px 16px;align-items:center;color:var(--ink)}
@@ -68,11 +71,14 @@ nav ul a:hover{background:color-mix(in srgb,var(--amberInk) 10%,transparent)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
 .legend i{display:inline-block;width:22px;height:12px;border-radius:6px;vertical-align:-1px;margin-right:6px}
 /* phone */
-.phone{position:relative;width:300px;aspect-ratio:300/620;background:#0f172a;border-radius:46px;padding:12px;box-shadow:0 0 0 3px #0f172a,14px 18px 0 var(--shadow);margin-bottom:-90px;z-index:2}
+.phone{position:relative;width:330px;aspect-ratio:330/680;background:#0f172a;border-radius:50px;padding:12px;box-shadow:0 0 0 3px var(--frame),14px 18px 0 var(--shadow);margin-bottom:-110px;z-index:2}
 .scr{height:100%;border-radius:36px;background:#fffbeb;color:#0f172a;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
 .sb{display:flex;justify-content:space-between;padding:12px 22px 4px;font-weight:800;font-size:13px}
 .sb svg{width:40px;height:12px}
-.ph{padding:10px 18px 6px}
+.ph{padding:10px 18px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bell{width:40px;height:40px;border-radius:14px;background:#fff;border:2px solid #fae6c8;display:grid;place-items:center;color:#b45309;flex:none}
+.bell svg{width:20px;height:20px}
+.sec{padding:2px 18px 8px;font-weight:800;font-size:13px;color:#92400e}
 .ph small{color:#475569;font-weight:700}
 .ph h3{font-size:24px;margin-top:2px}
 .ring{display:flex;gap:14px;align-items:center;margin:6px 18px 8px;padding:10px;border-radius:22px;background:#fff;border:2px solid #fae6c8;box-shadow:0 4px 0 #fae6c8}
@@ -82,13 +88,14 @@ nav ul a:hover{background:color-mix(in srgb,var(--amberInk) 10%,transparent)}
 .tasks{list-style:none;margin:0;padding:0 18px;display:grid;gap:6px}
 .tasks li{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:18px;background:#fff;border:2px solid #fae6c8}
 .tasks li em{font-style:normal;color:#475569;font-size:12px;display:block}
+.tasks li time{font-size:12px;font-weight:700;color:#475569;white-space:nowrap}
 .tasks li div{flex:1}
 .tick{width:30px;height:30px;border-radius:50%;border:3px solid #d97706;flex:none;display:grid;place-items:center}
 .tasks li.ok .tick{background:#059669;border-color:#059669}
 .tick svg{width:16px;height:16px}
 .tabs{margin-top:auto;display:flex;justify-content:space-around;padding:10px 8px 16px;border-top:2px solid #fae6c8;background:#fff;font-size:11px;font-weight:700;color:#475569}
-.tabs span{display:grid;justify-items:center;gap:2px}
-.tabs span.on{color:#b45309}
+.tabs span{display:grid;justify-items:center;gap:2px;padding:6px 10px;border-radius:14px}
+.tabs span.on{color:#b45309;background:#fef3c7}
 .tabs svg{width:22px;height:22px}
 /* features */
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:32px}
@@ -100,7 +107,7 @@ nav ul a:hover{background:color-mix(in srgb,var(--amberInk) 10%,transparent)}
 /* screens */
 .shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 20px;margin-top:28px;scrollbar-width:thin}
 .shot{flex:0 0 min(320px,82%);scroll-snap-align:start;background:var(--card);border:3px solid var(--line);border-radius:28px;padding:20px;box-shadow:0 6px 0 var(--line)}
-.shot .mini{background:#fffbeb;color:#0f172a;border-radius:20px;border:2px solid #fae6c8;padding:14px;height:230px;overflow:hidden}
+.shot .mini{pointer-events:none;background:#fffbeb;color:#0f172a;border-radius:20px;border:2px solid #fae6c8;padding:14px;height:230px;overflow:hidden}
 .shot h3{margin-top:16px}
 .shot p{color:var(--mute);margin-top:6px;font-size:16px}
 .shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
@@ -149,15 +156,18 @@ details p{color:var(--mute);padding-bottom:16px;max-width:60ch}
 footer{border-top:3px solid var(--line)}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;font-size:15px;color:var(--mute)}
 footer h3{font-size:17px;color:var(--ink);margin-bottom:8px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+footer li{min-height:44px;display:flex;align-items:center}
+footer li a{display:flex;align-items:center;min-height:44px}
 footer a{text-decoration:none}
 footer a:hover{text-decoration:underline}
 .note{grid-column:1/-1;border-top:2px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:900px){
-.top,.final .wrap,.faqs{grid-template-columns:minmax(0,1fr)}
-.ctas,.final .ctas{justify-content:flex-start}
-.stage{grid-template-columns:minmax(0,1fr)}
-.phone{order:-1;margin:0 auto -60px;width:min(300px,86vw)}
+.final .wrap,.faqs{grid-template-columns:minmax(0,1fr)}
+.final .ctas{justify-content:flex-start}
+.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "phone" "board";row-gap:0}
+.intro{margin-bottom:32px}
+.phone{justify-self:center;margin:0 0 -60px;width:min(330px,86vw)}
 .board{padding-top:84px}}
 @media(max-width:600px){
 nav ul{display:none}
@@ -182,15 +192,14 @@ nav ul{display:none}
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
-<div class="top">
-<div><h1>Her gün küçük bir adım, ay sonunda koca bir zincir.</h1>
-<p>Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlar. Kaçırmadığın günler birleşip seriye dönüşür; seriyi bozmamak da en iyi motivasyon olur.</p></div>
+<div class="hgrid">
+<div class="intro"><h1>Her gün küçük bir adım, ay sonunda koca bir zincir.</h1>
+<p>Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlar. Kaçırmadığın günler birleşip seriye dönüşür; seriyi bozmamak da en iyi motivasyon olur.</p>
 <div class="ctas">
 <a class="btn" href="#indir"><svg aria-hidden="true"><use href="#apple"/></svg><span><small>Şuradan indir</small><b>App Store</b></span></a>
 <a class="btn alt" href="#indir"><svg aria-hidden="true"><use href="#play"/></svg><span><small>Şuradan edinin</small><b>Google Play</b></span></a>
 </div>
 </div>
-<div class="stage">
 <div class="board" aria-label="Son haftaların alışkanlık serileri">
 <header><h3>Son <span id="nd">8</span> hafta</h3><span>Dolu günler birleşince seri oluşur</span></header>
 <div class="rows" id="rows"></div>
@@ -199,10 +208,11 @@ nav ul{display:none}
 <div class="phone" role="img" aria-label="Ritim uygulamasının Bugün ekranı: 5 alışkanlıktan 3'ü tamamlandı">
 <div class="scr">
 <div class="sb"><span>09:41</span><svg viewBox="0 0 40 12" aria-hidden="true"><rect x="0" y="6" width="3" height="6" rx="1"/><rect x="5" y="4" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="22" y="1" width="16" height="10" rx="3" fill="none" stroke="#0f172a" stroke-width="1.5"/><rect x="24" y="3" width="10" height="6" rx="1.5"/></svg></div>
-<div class="ph"><small>Perşembe, 5 Aralık</small><h3>Günaydın, Deniz</h3></div>
-<div class="ring"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="none" stroke="#fde7b0" stroke-width="8"/><circle cx="30" cy="30" r="24" fill="none" stroke="#059669" stroke-width="8" stroke-linecap="round" stroke-dasharray="90.5 150.8" transform="rotate(-90 30 30)"/><text x="30" y="35" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">3/5</text></svg><div><b>21 günlük seri</b><span>En uzun serine 4 gün kaldı</span></div></div>
+<div class="ph"><div><small>Perşembe, 5 Aralık</small><h3>Günaydın, Deniz</h3></div><span class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 004 0"/></svg></span></div>
+<div class="ring"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="none" stroke="#fde7b0" stroke-width="8"/><circle cx="30" cy="30" r="24" fill="none" stroke="#047857" stroke-width="8" stroke-linecap="round" stroke-dasharray="90.5 150.8" transform="rotate(-90 30 30)"/><text x="30" y="35" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">3/5</text></svg><div><b>21 günlük seri</b><span>En uzun serine 4 gün kaldı</span></div></div>
+<p class="sec">Bugünün alışkanlıkları</p>
 <ul class="tasks" id="tasks"></ul>
-<div class="tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Bugün</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>İstatistik</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.5-4 3-6 6-6s5.5 2 6 6M16 4.5a3.5 3.5 0 010 7M21 20c-.3-2.6-1.6-4.4-3.5-5.3"/></svg>Arkadaşlar</span></div>
+<div class="tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Bugün</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>İstatistik</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Takvim</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.5-4 3-6 6-6s5.5 2 6 6M16 4.5a3.5 3.5 0 010 7M21 20c-.3-2.6-1.6-4.4-3.5-5.3"/></svg>Arkadaşlar</span></div>
 </div></div>
 </div>
 </div></header>
@@ -216,11 +226,11 @@ nav ul{display:none}
 <section class="band tint" id="ekranlar"><div class="wrap">
 <div class="shead"><div><h2>Uygulamanın içinden</h2><p class="lead">Üç ekran, tek dokunuş. Kaydırarak göz at.</p></div>
 <div class="arrows"><button type="button" id="prev" aria-label="Önceki ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Sonraki ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-<div class="shots" id="shots" tabindex="0" aria-label="Uygulama ekranları">
-<article class="shot"><div class="mini"><b>Aralık takvimi</b><div class="heat" id="heat"></div></div><h3>Takvim ısı haritası</h3><p>Ayın hangi günleri güçlü geçti, tek bakışta görürsün.</p></article>
-<article class="shot"><div class="mini"><b>Bu hafta tamamlama</b><div class="bars" id="bars"></div></div><h3>Haftalık özet</h3><p>Her pazar akşamı hangi alışkanlığın geride kaldığını söyler.</p></article>
-<article class="shot"><div class="mini"><b>Seri ortakların</b><div class="friends"><div><b style="background:#059669">EK</b>Ece · Kitap okuma<em>34 gün</em></div><div><b style="background:#b45309">MA</b>Mert · Koşu<em>12 gün</em></div><div><b style="background:#0f172a">SY</b>Selin · Meditasyon<em>48 gün</em></div></div></div><h3>Seri ortakları</h3><p>Bir arkadaşınla aynı alışkanlığı paylaş, birbirinizi hatırlatın.</p></article>
-<article class="shot"><div class="mini"><b>Hatırlatıcı</b><div class="friends"><div><b style="background:#059669">08</b>Su iç<em>08:30</em></div><div><b style="background:#b45309">19</b>Yürüyüş<em>19:00</em></div><div><b style="background:#0f172a">22</b>Ekransız saat<em>22:00</em></div></div></div><h3>Akıllı hatırlatıcılar</h3><p>İşaretlemediğin alışkanlığı yalnızca bir kez, nazikçe hatırlatır.</p></article>
+<div class="shots" id="shots" tabindex="0" role="region" aria-label="Uygulama ekranları, oklarla kaydırılır">
+<article class="shot"><div class="mini" aria-hidden="true"><b>Aralık takvimi</b><div class="heat" id="heat"></div></div><h3>Takvim ısı haritası</h3><p>Ayın hangi günleri güçlü geçti, tek bakışta görürsün.</p></article>
+<article class="shot"><div class="mini" aria-hidden="true"><b>Bu hafta tamamlama</b><div class="bars" id="bars"></div></div><h3>Haftalık özet</h3><p>Her pazar akşamı hangi alışkanlığın geride kaldığını söyler.</p></article>
+<article class="shot"><div class="mini" aria-hidden="true"><b>Seri ortakların</b><div class="friends"><div><b style="background:#059669">EK</b>Ece · Kitap okuma<em>34 gün</em></div><div><b style="background:#b45309">MA</b>Mert · Koşu<em>12 gün</em></div><div><b style="background:#0f172a">SY</b>Selin · Meditasyon<em>48 gün</em></div></div></div><h3>Seri ortakları</h3><p>Bir arkadaşınla aynı alışkanlığı paylaş, birbirinizi hatırlatın.</p></article>
+<article class="shot"><div class="mini" aria-hidden="true"><b>Hatırlatıcı</b><div class="friends"><div><b style="background:#059669">08</b>Su iç<em>08:30</em></div><div><b style="background:#b45309">19</b>Yürüyüş<em>19:00</em></div><div><b style="background:#0f172a">22</b>Ekransız saat<em>22:00</em></div></div></div><h3>Akıllı hatırlatıcılar</h3><p>İşaretlemediğin alışkanlığı yalnızca bir kez, nazikçe hatırlatır.</p></article>
 </div>
 </div></section>
 
@@ -258,7 +268,8 @@ nav ul{display:none}
 {
 const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const habits=[["Su iç","8 bardak",true],["Kitap oku","20 sayfa",true],["Yürüyüş","30 dakika",true],["Meditasyon","10 dakika",false],["Ekransız saat","22:00 sonrası",false]];
-document.getElementById('tasks').innerHTML=habits.map(([n,d,ok])=>`<li class="${ok?'ok':''}"><span class="tick">${ok?'<svg style="color:#fff"><use href="#chk"/></svg>':''}</span><div><b>${n}</b><em>${d}</em></div></li>`).join('');
+const times=["08:30","13:00","18:45","21:00","22:00"];
+document.getElementById('tasks').innerHTML=habits.map(([n,d,ok],i,_,t=times[i])=>`<li class="${ok?'ok':''}"><span class="tick">${ok?'<svg style="color:#fff"><use href="#chk"/></svg>':''}</span><div><b>${n}</b><em>${d}</em></div><time>${t}</time></li>`).join('');
 
 const feats=[
 ['<path d="M4 17c3-8 6-8 8 0s5 8 8-10"/>','Seri zinciri','Kaçırmadığın her gün zinciri uzatır. Bir gün kaçarsa “dondurma” hakkınla serini koruyabilirsin.'],
