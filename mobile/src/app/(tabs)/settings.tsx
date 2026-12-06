@@ -3,7 +3,7 @@ import { Alert, Pressable, ScrollView, Share, StyleSheet, View } from 'react-nat
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button, Card, T, useColors } from '@/components/ui';
-import { Radius, Touch } from '@/constants/theme';
+import { Page, Radius, Touch } from '@/constants/theme';
 import type { LangSetting } from '@/lib/i18n';
 import { actions, useAppState, useI18n } from '@/lib/store';
 
@@ -32,7 +32,7 @@ export default function Settings() {
   return (
     <ScrollView
       style={{ backgroundColor: c.bg }}
-      contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 120, paddingHorizontal: 20, gap: 16 }}>
+      contentContainerStyle={[Page, { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 120, paddingHorizontal: 20, gap: 16 }]}>
       <T v="title" accessibilityRole="header">{t.settingsTitle}</T>
 
       <Card style={{ gap: 10 }}>

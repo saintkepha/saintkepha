@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Card, T, useColors } from '@/components/ui';
+import { Page } from '@/constants/theme';
 import { completionRate, currentStreak, dailyTotals, fromKey, longestStreak } from '@/lib/habits';
 import { formatDate } from '@/lib/i18n';
 import { useAppState, useI18n } from '@/lib/store';
@@ -23,7 +24,7 @@ export default function Stats() {
   return (
     <ScrollView
       style={{ backgroundColor: c.bg }}
-      contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 120, paddingHorizontal: 20, gap: 16 }}>
+      contentContainerStyle={[Page, { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 120, paddingHorizontal: 20, gap: 16 }]}>
       <T v="title" accessibilityRole="header">{t.statsTitle}</T>
       {habits.length === 0 ? (
         <Card><T muted>{t.noStats}</T></Card>

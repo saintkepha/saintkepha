@@ -4,8 +4,9 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
+import { PresetChips } from '@/components/presets';
 import { Button, Card, Ring, T, useColors } from '@/components/ui';
-import { Radius, Touch } from '@/constants/theme';
+import { Page, Radius, Touch } from '@/constants/theme';
 import { currentStreak, dayKey, type Habit } from '@/lib/habits';
 import { formatDate } from '@/lib/i18n';
 import { actions, useAppState, useI18n } from '@/lib/store';
@@ -79,7 +80,7 @@ export default function Today() {
   return (
     <ScrollView
       style={{ backgroundColor: c.bg }}
-      contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 120, paddingHorizontal: 20, gap: 16 }}>
+      contentContainerStyle={[Page, { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 120, paddingHorizontal: 20, gap: 16 }]}>
       <View>
         <T v="small" muted>{formatDate(now, lang, { weekday: 'long', day: 'numeric', month: 'long' })}</T>
         <T v="title" accessibilityRole="header">{greet}</T>
@@ -107,18 +108,7 @@ export default function Today() {
           <T v="heading" accessibilityRole="header">{t.emptyTitle}</T>
           <T muted>{t.emptyBody}</T>
           <T v="label" color={c.deep} style={{ marginTop: 4 }}>{t.presetsTitle}</T>
-          <View style={s.chips}>
-            {t.presets.map(([name, detail]) => (
-              <Pressable
-                key={name}
-                accessibilityRole="button"
-                accessibilityLabel={`${t.addHabit}: ${name}`}
-                onPress={() => actions.addHabit(name, detail, null)}
-                style={({ pressed }) => [s.chip, { borderColor: c.line, backgroundColor: pressed ? c.track : c.card }]}>
-                <T v="bold">+ {name}</T>
-              </Pressable>
-            ))}
-          </View>
+          <PresetChips onPick={(p) => actions.addHabit(p.name, p.detail, null)} />
           <Button label={t.addHabit} onPress={() => router.push({ pathname: '/habit/[id]', params: { id: 'new' } })} />
         </Card>
       )}
@@ -132,6 +122,4 @@ const s = StyleSheet.create({
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingVertical: 10, paddingLeft: 14 },
   tick: { width: 32, height: 32, borderRadius: 16, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
   edit: { width: Touch, height: Touch, alignItems: 'center', justifyContent: 'center', marginRight: 4 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { minHeight: Touch, paddingHorizontal: 16, borderRadius: 999, borderWidth: 2, justifyContent: 'center' },
 });

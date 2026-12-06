@@ -2,25 +2,28 @@
   "expo": {
     "name": "Ritim",
     "slug": "ritim",
+    "owner": "saintkepha",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "ritim",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
-      "bundleIdentifier": "com.ritim.app",
-      "supportsTablet": true
+      "bundleIdentifier": "com.saintkepha.ritim",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#F59E0B",
+        "backgroundColor": "#059669",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.ritim.app"
+      "package": "com.saintkepha.ritim"
     },
     "web": {
       "output": "static",
@@ -31,11 +34,11 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F59E0B",
+          "backgroundColor": "#059669",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76,
+          "imageWidth": 160,
           "dark": {
-            "backgroundColor": "#3A2706",
+            "backgroundColor": "#052E22",
             "image": "./assets/images/splash-icon.png"
           }
         }
@@ -45,6 +48,7 @@
       [
         "expo-notifications",
         {
+          "icon": "./assets/images/notification-icon.png",
           "color": "#047857"
         }
       ]

@@ -3,9 +3,11 @@ import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { PresetChips } from '@/components/presets';
 import { Button, Card, T, useColors } from '@/components/ui';
-import { Fonts, Radius, Touch } from '@/constants/theme';
+import { Fonts, Page, Radius, Touch } from '@/constants/theme';
 import type { Reminder } from '@/lib/habits';
+import type { Preset } from '@/lib/i18n';
 import { ensurePermission } from '@/lib/reminders';
 import { actions, useAppState, useI18n } from '@/lib/store';
 
@@ -51,6 +53,13 @@ export default function HabitForm() {
   const [time, setTime] = useState<Reminder>(existing?.reminder ?? { hour: 20, minute: 0 });
   const [error, setError] = useState('');
 
+  const pick = (p: Preset) => {
+    setName(p.name);
+    setDetail(p.detail);
+    setTime({ hour: p.hour, minute: p.minute });
+    setError('');
+  };
+
   const save = async () => {
     if (!name.trim()) {
       setError(t.nameRequired);
@@ -85,7 +94,17 @@ export default function HabitForm() {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ title: isNew ? t.newHabit : t.editHabit, headerStyle: { backgroundColor: c.bg } }} />
-      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 32, gap: 16 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[Page, { padding: 20, paddingBottom: insets.bottom + 32, gap: 16 }]} keyboardShouldPersistTaps="handled">
+        {isNew && (
+          <Card style={{ gap: 10 }}>
+            <View>
+              <T v="heading" accessibilityRole="header">{t.presetsTitle}</T>
+              <T v="small" muted>{t.presetsHelp}</T>
+            </View>
+            <PresetChips selected={name.trim()} onPick={pick} />
+          </Card>
+        )}
+
         <Card style={{ gap: 14 }}>
           <View style={{ gap: 6 }}>
             <T v="label" nativeID="nameLabel">{t.name}</T>
@@ -99,8 +118,7 @@ export default function HabitForm() {
               placeholderTextColor={c.mute}
               accessibilityLabelledBy="nameLabel"
               accessibilityLabel={t.name}
-              autoFocus={isNew}
-              maxLength={40}
+                            maxLength={40}
               returnKeyType="next"
               style={[input, error ? { borderColor: c.danger } : null]}
             />

@@ -50,3 +50,6 @@ export const Radius = { sm: 14, md: 18, lg: 26 } as const;
 
 /** Minimum touch target (iOS 44pt, Android 48dp); 48 covers both. */
 export const Touch = 48;
+
+/** Keeps content at a readable width on tablets and wide windows. */
+export const Page = { width: '100%', maxWidth: 640, alignSelf: 'center' } as const;

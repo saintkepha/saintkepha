@@ -3,6 +3,9 @@ import { getLocales } from 'expo-localization';
 export type Lang = 'tr' | 'en';
 export type LangSetting = Lang | 'system';
 
+/** A suggested habit with a sensible default reminder time. */
+export type Preset = { name: string; detail: string; hour: number; minute: number };
+
 const tr = {
   tabToday: 'Bugün',
   tabStats: 'İstatistik',
@@ -19,14 +22,19 @@ const tr = {
   emptyTitle: 'Zincirin ilk halkası',
   emptyBody: 'Bir alışkanlık seç ya da kendin yaz. Üç alışkanlıkla başlamak yeterli.',
   presetsTitle: 'Hazır alışkanlıklar',
+  presetsHelp: 'Birine dokun, istersen düzenleyip kaydet.',
   presets: [
-    ['Su iç', '8 bardak'],
-    ['Kitap oku', '20 sayfa'],
-    ['Yürüyüş', '30 dakika'],
-    ['Meditasyon', '10 dakika'],
-    ['Ekransız saat', '22:00 sonrası'],
-    ['Erken kalk', '07:00'],
-  ] as [string, string][],
+    { name: 'Su iç', detail: '8 bardak', hour: 11, minute: 0 },
+    { name: 'Yürüyüş', detail: '30 dakika', hour: 18, minute: 0 },
+    { name: 'Egzersiz', detail: '20 dakika', hour: 19, minute: 0 },
+    { name: 'Kitap oku', detail: '20 sayfa', hour: 21, minute: 30 },
+    { name: 'Meditasyon', detail: '10 dakika', hour: 8, minute: 0 },
+    { name: 'Erken kalk', detail: '07:00', hour: 7, minute: 15 },
+    { name: 'Erken uyu', detail: '23:00’ten önce', hour: 22, minute: 30 },
+    { name: 'Ekransız saat', detail: 'Yatmadan 1 saat önce', hour: 21, minute: 0 },
+    { name: 'Günlük yaz', detail: '3 cümle', hour: 21, minute: 45 },
+    { name: 'Dil çalış', detail: '15 dakika', hour: 20, minute: 0 },
+  ] as Preset[],
   markDone: (name: string) => `${name}: tamamlandı olarak işaretle`,
   markUndone: (name: string) => `${name}: işareti kaldır`,
   edit: 'Düzenle',
@@ -93,13 +101,18 @@ const en: Strings = {
   emptyTitle: 'The first link of the chain',
   emptyBody: 'Pick a habit or write your own. Starting with three is enough.',
   presetsTitle: 'Suggested habits',
+  presetsHelp: 'Tap one, adjust it if you like, then save.',
   presets: [
-    ['Drink water', '8 glasses'],
-    ['Read', '20 pages'],
-    ['Walk', '30 minutes'],
-    ['Meditate', '10 minutes'],
-    ['Screen-free hour', 'after 22:00'],
-    ['Wake up early', '07:00'],
+    { name: 'Drink water', detail: '8 glasses', hour: 11, minute: 0 },
+    { name: 'Walk', detail: '30 minutes', hour: 18, minute: 0 },
+    { name: 'Exercise', detail: '20 minutes', hour: 19, minute: 0 },
+    { name: 'Read', detail: '20 pages', hour: 21, minute: 30 },
+    { name: 'Meditate', detail: '10 minutes', hour: 8, minute: 0 },
+    { name: 'Wake up early', detail: '07:00', hour: 7, minute: 15 },
+    { name: 'Sleep early', detail: 'before 23:00', hour: 22, minute: 30 },
+    { name: 'Screen-free hour', detail: '1 hour before bed', hour: 21, minute: 0 },
+    { name: 'Journal', detail: '3 sentences', hour: 21, minute: 45 },
+    { name: 'Study a language', detail: '15 minutes', hour: 20, minute: 0 },
   ],
   markDone: (name) => `${name}: mark as done`,
   markUndone: (name) => `${name}: unmark`,

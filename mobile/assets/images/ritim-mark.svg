@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Ritim app icon: the landing page logo's rhythm wave, ending in an amber "today" dot. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10A877"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  <g transform="translate(512,512) scale(27) translate(-21,-21)">
+    <path d="M10 26c4-10 8-10 10 0s6 10 10-12" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="30" cy="14" r="3.4" fill="#FBBF24"/>
+  </g>
+</svg>
