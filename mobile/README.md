@@ -8,6 +8,7 @@ Ritim alışkanlık takipçisinin Android ve iOS uygulaması. Expo (React Native
 
 - **Bugün:** günün alışkanlıklarını tek dokunuşla işaretle, ilerleme halkası, seri sayısı, titreşim geri bildirimi
 - **İstatistik:** son 5 haftanın ısı haritası, her alışkanlık için mevcut/en uzun seri ve son 7 gün oranı
+- **Hazır alışkanlıklar:** en yaygın 10 alışkanlık; dokununca ad, hedef ve önerilen hatırlatma saati dolar
 - **Ayarlar:** dil (telefon dili / Türkçe / English), verileri JSON olarak dışa aktarma, tümünü silme
 - **Hatırlatıcılar:** alışkanlık başına günlük bildirim; o gün işaretlendiyse bildirim gelmez
 - Açık ve koyu tema, ekran okuyucu etiketleri, en az 48 pt dokunma alanları
@@ -68,6 +69,7 @@ The Android and iOS app for the Ritim habit tracker. Built with Expo (React Nati
 
 - **Today:** check off habits with one tap, progress ring, streak count, haptic feedback
 - **Stats:** 5-week heat map, current/longest streak and last-7-days rate per habit
+- **Suggested habits:** the 10 most common habits; one tap fills in the name, goal and a suggested reminder time
 - **Settings:** language (phone language / Türkçe / English), export data as JSON, delete everything
 - **Reminders:** one daily notification per habit; skipped if the habit is already done that day
 - Light and dark themes, screen reader labels, touch targets of at least 48 pt
