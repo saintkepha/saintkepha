@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ritim Alışkanlık Uygulaması</title>
 <meta name="author" content="Uğurcan Metin">
+<meta name="description" content="Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlayan mobil uygulama. Kaçırmadığın günler seriye dönüşür. Ücretsiz başla.">
+<meta name="theme-color" content="#f59e0b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3a2706" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ritim">
+<meta property="og:title" content="Ritim: her gün küçük bir adım, ay sonunda koca bir zincir">
+<meta property="og:description" content="Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlayan mobil uygulama. Kaçırmadığın günler seriye dönüşür. Ücretsiz başla.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ritim: her gün küçük bir adım, ay sonunda koca bir zincir">
+<meta name="twitter:description" content="Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlayan mobil uygulama. Kaçırmadığın günler seriye dönüşür. Ücretsiz başla.">
+<script type="application/ld+json" id="ld">[{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Ritim", "description": "Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlayan mobil uygulama. Kaçırmadığın günler seriye dönüşür. Ücretsiz başla.", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, Android", "inLanguage": "tr", "author": {"@type": "Person", "name": "Uğurcan Metin"}, "offers": [{"@type": "Offer", "name": "Ücretsiz", "price": "0", "priceCurrency": "TRY"}, {"@type": "Offer", "name": "Plus", "price": "49", "priceCurrency": "TRY"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ritim gerçekten ücretsiz mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Beş alışkanlığa kadar takip, seriler, widget ve hatırlatıcılar ücretsiz sürümde süresiz olarak var."}}, {"@type": "Question", "name": "Bir günü kaçırırsam serim sıfırlanır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Kaçırdığın gün boş kalır ve seri orada biter. Plus’ta her ay bir “dondurma” hakkın olur; o gün seriyi bozmadan atlayabilirsin."}}, {"@type": "Question", "name": "Hangi telefonlarda çalışıyor?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone ve Android telefonlarda çalışır. Ana ekran widget’ı iki platformda da var; aynı hesapla iki telefonu birlikte kullanabilirsin."}}, {"@type": "Question", "name": "İnternet olmadan kullanabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. İşaretleme, seriler ve istatistikler tamamen çevrimdışı çalışır. Yedeklemeyi açtıysan bağlantı geldiğinde kayıtların kendiliğinden eşitlenir."}}, {"@type": "Question", "name": "Apple Sağlık veya Health Connect ile çalışıyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Plus’ta evet. Adım, yürüyüş ve uyku gibi alışkanlıklar Apple Sağlık ya da Android’deki Health Connect verisinden otomatik işaretlenebilir. Hangi verinin okunacağını sen seçersin."}}, {"@type": "Question", "name": "Verilerim nerede tutuluyor?", "acceptedAnswer": {"@type": "Answer", "text": "Varsayılan olarak yalnızca telefonunda. Yedeklemeyi açarsan kayıtların şifrelenerek saklanır ve istediğin an silebilirsin."}}, {"@type": "Question", "name": "Verilerimi dışa aktarabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, ücretsiz sürümde de. Ayarlar’dan tüm geçmişini CSV ya da JSON dosyası olarak alıp başka bir uygulamaya taşıyabilirsin."}}, {"@type": "Question", "name": "Kişisel verilerim KVKK kapsamında nasıl işleniyor?", "acceptedAnswer": {"@type": "Answer", "text": "Ritim yalnızca hizmet için gereken bilgileri işler; verilerin satılmaz ve reklam için kullanılmaz. KVKK’daki bilgi alma, düzeltme ve silme haklarını destek@ritim.app adresine yazarak kullanabilirsin."}}, {"@type": "Question", "name": "Plus aboneliğini nasıl iptal ederim?", "acceptedAnswer": {"@type": "Answer", "text": "App Store veya Google Play abonelik ayarlarından tek dokunuşla. İptal ettiğinde dönem sonuna kadar Plus açık kalır."}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Varela+Round&display=swap" rel="stylesheet">
@@ -347,12 +359,9 @@ const li=t=>`<li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-li
 document.getElementById('free').innerHTML=['5 alışkanlığa kadar','Seri zinciri ve widget','Günlük hatırlatıcı','Son 30 günün istatistiği'].map(li).join('');
 document.getElementById('plus').innerHTML=['Sınırsız alışkanlık','Aylık seri dondurma hakkı','Tüm zamanların istatistiği','Seri ortakları ve şifreli yedekleme'].map(li).join('');
 
-const faq=[
-['Ritim gerçekten ücretsiz mi?','Evet. Beş alışkanlığa kadar takip, seriler, widget ve hatırlatıcılar ücretsiz sürümde süresiz olarak var.'],
-['Bir günü kaçırırsam serim sıfırlanır mı?','Kaçırdığın gün boş kalır ve seri orada biter. Plus’ta her ay bir “dondurma” hakkın olur; o gün seriyi bozmadan atlayabilirsin.'],
-['Verilerim nerede tutuluyor?','Varsayılan olarak yalnızca telefonunda. Yedeklemeyi açarsan kayıtların şifrelenerek saklanır ve istediğin an silebilirsin.'],
-['Plus aboneliğini nasıl iptal ederim?','App Store veya Google Play abonelik ayarlarından tek dokunuşla. İptal ettiğinde dönem sonuna kadar Plus açık kalır.']];
-document.getElementById('faq').innerHTML=faq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+/* FAQ comes from the page's structured data, so search engines and visitors see the same answers */
+const faqBox=document.getElementById('faq');
+JSON.parse(document.getElementById('ld').textContent)[1].mainEntity.forEach((q,i)=>{const d=document.createElement('details');if(!i)d.open=true;const sm=document.createElement('summary');sm.textContent=q.name;const p=document.createElement('p');p.textContent=q.acceptedAnswer.text;d.append(sm,p);faqBox.append(d)});
 
 const streak=a=>{let s=0,i=a.length-1;if(!a[i])i--;for(;i>=0&&a[i];i--)s++;return s};
 const rows=document.getElementById('rows');
