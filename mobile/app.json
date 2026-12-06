@@ -9,7 +9,6 @@
     "scheme": "ritim",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.saintkepha.ritim",
       "supportsTablet": true,
       "infoPlist": {
@@ -18,7 +17,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#F59E0B",
+        "backgroundColor": "#059669",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -35,11 +34,11 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F59E0B",
+          "backgroundColor": "#059669",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76,
+          "imageWidth": 160,
           "dark": {
-            "backgroundColor": "#3A2706",
+            "backgroundColor": "#052E22",
             "image": "./assets/images/splash-icon.png"
           }
         }
@@ -49,6 +48,7 @@
       [
         "expo-notifications",
         {
+          "icon": "./assets/images/notification-icon.png",
           "color": "#047857"
         }
       ]

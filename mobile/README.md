@@ -49,7 +49,7 @@ Android'de telefona doğrudan kurulabilen bir APK için:
 npx eas-cli build --platform android --profile preview
 ```
 
-Yayından önce `assets/images` altındaki şablon ikonları Ritim ikonlarıyla değiştir.
+Uygulama ikonu ve açılış ekranı `assets/images` altında; kaynağı `assets/images/ritim-mark.svg`.
 
 ## Yapı
 
@@ -104,7 +104,7 @@ No Mac needed: [EAS Build](https://docs.expo.dev/build/introduction/) builds in 
 - iOS to TestFlight: `npx eas-cli build --platform ios --profile production --auto-submit`
 - Android APK to install directly: `npx eas-cli build --platform android --profile preview`
 
-The build number increases automatically on each build. Before release, swap the template icons in `assets/images` for Ritim icons.
+The build number increases automatically on each build. The app icon and splash image live in `assets/images`; the source is `assets/images/ritim-mark.svg`.
 
 The state is one plain JSON document, so the Apple Watch app in the next phase can receive the same document over WatchConnectivity.
 
