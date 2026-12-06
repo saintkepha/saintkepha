@@ -31,15 +31,25 @@ npm run typecheck # TypeScript
 npm run lint      # ESLint
 ```
 
-## Mağaza derlemesi
+## Kendi derlemesi (TestFlight ve Android)
 
-Mac gerekmez: [EAS Build](https://docs.expo.dev/build/introduction/) iOS ve Android paketlerini bulutta derler (Expo hesabı gerekir; iOS için Apple Developer hesabı).
+Mac gerekmez: [EAS Build](https://docs.expo.dev/build/introduction/) paketleri bulutta derler. Expo hesabı (`saintkepha`) ve iOS için Apple Developer hesabı gerekir. Uygulama kimliği iki platformda da `com.saintkepha.ritim`.
 
 ```bash
-npx eas-cli build --platform all
+npx eas-cli login
+npx eas-cli init
+npx eas-cli build --platform ios --profile production --auto-submit
 ```
 
-Yayından önce: `app.json` içindeki `com.ritim.app` kimliğini kendi alan adınla değiştir ve `assets/images` altındaki şablon ikonları Ritim ikonlarıyla değiştir.
+İlk derlemede EAS Apple hesabına giriş ister ve sertifikaları kendisi oluşturur. Derleme bitince TestFlight'a gönderilir; telefona TestFlight uygulamasından kurulur. Sürüm numarası her derlemede kendiliğinden artar.
+
+Android'de telefona doğrudan kurulabilen bir APK için:
+
+```bash
+npx eas-cli build --platform android --profile preview
+```
+
+Yayından önce `assets/images` altındaki şablon ikonları Ritim ikonlarıyla değiştir.
 
 ## Yapı
 
@@ -86,11 +96,15 @@ Install **Expo Go** on your phone and scan the QR code from the terminal (Camera
 
 Checks: `npm test`, `npm run typecheck`, `npm run lint`.
 
-### Store builds
+### Own builds (TestFlight and Android)
 
-No Mac needed: [EAS Build](https://docs.expo.dev/build/introduction/) builds iOS and Android packages in the cloud (needs an Expo account, plus an Apple Developer account for iOS): `npx eas-cli build --platform all`.
+No Mac needed: [EAS Build](https://docs.expo.dev/build/introduction/) builds in the cloud. You need the Expo account (`saintkepha`) and, for iOS, an Apple Developer account. The app identifier is `com.saintkepha.ritim` on both platforms.
 
-Before release, replace the `com.ritim.app` identifier in `app.json` with your own domain and swap the template icons in `assets/images` for Ritim icons.
+- `npx eas-cli login`, then `npx eas-cli init`
+- iOS to TestFlight: `npx eas-cli build --platform ios --profile production --auto-submit`
+- Android APK to install directly: `npx eas-cli build --platform android --profile preview`
+
+The build number increases automatically on each build. Before release, swap the template icons in `assets/images` for Ritim icons.
 
 The state is one plain JSON document, so the Apple Watch app in the next phase can receive the same document over WatchConnectivity.
 

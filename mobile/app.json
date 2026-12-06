@@ -2,6 +2,7 @@
   "expo": {
     "name": "Ritim",
     "slug": "ritim",
+    "owner": "saintkepha",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -9,8 +10,11 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",
-      "bundleIdentifier": "com.ritim.app",
-      "supportsTablet": true
+      "bundleIdentifier": "com.saintkepha.ritim",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -20,7 +24,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.ritim.app"
+      "package": "com.saintkepha.ritim"
     },
     "web": {
       "output": "static",
