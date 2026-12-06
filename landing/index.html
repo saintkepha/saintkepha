@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ritim Alışkanlık Uygulaması</title>
 <meta name="author" content="Uğurcan Metin">
+<meta name="description" content="Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlayan mobil uygulama. Kaçırmadığın günler seriye dönüşür. Ücretsiz başla.">
+<meta name="theme-color" content="#f59e0b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3a2706" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Ritim">
+<meta property="og:title" content="Ritim: her gün küçük bir adım, ay sonunda koca bir zincir">
+<meta property="og:description" content="Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlayan mobil uygulama. Kaçırmadığın günler seriye dönüşür. Ücretsiz başla.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ritim: her gün küçük bir adım, ay sonunda koca bir zincir">
+<meta name="twitter:description" content="Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlayan mobil uygulama. Kaçırmadığın günler seriye dönüşür. Ücretsiz başla.">
+<script type="application/ld+json" id="ld">[{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Ritim", "description": "Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlayan mobil uygulama. Kaçırmadığın günler seriye dönüşür. Ücretsiz başla.", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, Android", "inLanguage": "tr", "author": {"@type": "Person", "name": "Uğurcan Metin"}, "offers": [{"@type": "Offer", "name": "Ücretsiz", "price": "0", "priceCurrency": "TRY"}, {"@type": "Offer", "name": "Plus", "price": "49", "priceCurrency": "TRY"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ritim gerçekten ücretsiz mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Beş alışkanlığa kadar takip, seriler, widget ve hatırlatıcılar ücretsiz sürümde süresiz olarak var."}}, {"@type": "Question", "name": "Bir günü kaçırırsam serim sıfırlanır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Kaçırdığın gün boş kalır ve seri orada biter. Plus’ta her ay bir “dondurma” hakkın olur; o gün seriyi bozmadan atlayabilirsin."}}, {"@type": "Question", "name": "Hangi telefonlarda çalışıyor?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone ve Android telefonlarda çalışır. Ana ekran widget’ı iki platformda da var; aynı hesapla iki telefonu birlikte kullanabilirsin."}}, {"@type": "Question", "name": "İnternet olmadan kullanabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. İşaretleme, seriler ve istatistikler tamamen çevrimdışı çalışır. Yedeklemeyi açtıysan bağlantı geldiğinde kayıtların kendiliğinden eşitlenir."}}, {"@type": "Question", "name": "Apple Sağlık veya Health Connect ile çalışıyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Plus’ta evet. Adım, yürüyüş ve uyku gibi alışkanlıklar Apple Sağlık ya da Android’deki Health Connect verisinden otomatik işaretlenebilir. Hangi verinin okunacağını sen seçersin."}}, {"@type": "Question", "name": "Verilerim nerede tutuluyor?", "acceptedAnswer": {"@type": "Answer", "text": "Varsayılan olarak yalnızca telefonunda. Yedeklemeyi açarsan kayıtların şifrelenerek saklanır ve istediğin an silebilirsin."}}, {"@type": "Question", "name": "Verilerimi dışa aktarabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, ücretsiz sürümde de. Ayarlar’dan tüm geçmişini CSV ya da JSON dosyası olarak alıp başka bir uygulamaya taşıyabilirsin."}}, {"@type": "Question", "name": "Kişisel verilerim KVKK kapsamında nasıl işleniyor?", "acceptedAnswer": {"@type": "Answer", "text": "Ritim yalnızca hizmet için gereken bilgileri işler; verilerin satılmaz ve reklam için kullanılmaz. KVKK’daki bilgi alma, düzeltme ve silme haklarını destek@ritim.app adresine yazarak kullanabilirsin."}}, {"@type": "Question", "name": "Plus aboneliğini nasıl iptal ederim?", "acceptedAnswer": {"@type": "Answer", "text": "App Store veya Google Play abonelik ayarlarından tek dokunuşla. İptal ettiğinde dönem sonuna kadar Plus açık kalır."}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Varela+Round&display=swap" rel="stylesheet">
@@ -49,6 +62,9 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10
 .logo svg{width:36px;height:36px}
 nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
 nav ul a{display:block;padding:10px 12px;border-radius:12px;text-decoration:none;font-weight:700;color:var(--amberInk)}
+.lang{display:flex;border:3px solid var(--amberInk);border-radius:14px;overflow:hidden}
+.lang button{min-width:48px;min-height:44px;border:0;background:transparent;color:var(--amberInk);font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--amberInk);color:var(--amber)}
 nav ul a:hover{background:color-mix(in srgb,var(--amberInk) 10%,transparent)}
 /* hero */
 .hero{background:var(--amber);color:var(--amberInk);padding-bottom:0}
@@ -206,6 +222,7 @@ footer a:hover{text-decoration:underline}
 .board{padding-top:84px}}
 @media(max-width:600px){
 nav ul{display:none}
+.navdl{display:none!important}
 .rows{grid-template-columns:minmax(0,1fr)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 8px}
 .row .strip{grid-column:1/-1}
@@ -223,7 +240,8 @@ nav ul{display:none}
 <nav aria-label="Ana menü"><div class="wrap">
 <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="12" fill="#059669" stroke="#0f172a" stroke-width="3"/><path d="M10 26c4-10 8-10 10 0s6 10 10-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>Ritim</a>
 <ul><li><a href="#nasil">Nasıl çalışır</a></li><li><a href="#ozellikler">Özellikler</a></li><li><a href="#ekranlar">Ekranlar</a></li><li><a href="#fiyat">Fiyatlar</a></li><li><a href="#sss">SSS</a></li></ul>
-<a class="btn" href="#indir" style="min-height:46px;padding:8px 16px">İndir</a>
+<div class="lang" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr" aria-pressed="true" lang="tr">TR</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
+<a class="btn navdl" href="#indir" style="min-height:46px;padding:8px 16px">İndir</a>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
@@ -324,41 +342,112 @@ nav ul{display:none}
 
 <script>
 {
+/* ---------- language: Turkish is written in the HTML; English comes from this map ---------- */
+const EN={
+'Nasıl çalışır':'How it works','Özellikler':'Features','Ekranlar':'Screens','Fiyatlar':'Pricing','SSS':'FAQ','İndir':'Download',
+'Her gün küçük bir adım, ay sonunda koca bir zincir.':'One small step a day, one long chain by the end of the month.',
+'Ritim, alışkanlıklarını günde on saniyede işaretlemeni sağlar. Kaçırmadığın günler birleşip seriye dönüşür; seriyi bozmamak da en iyi motivasyon olur.':'Ritim lets you tick off your habits in ten seconds a day. The days you keep join into a streak, and not wanting to break it is the best motivation there is.',
+'Hemen indir':'Download on','Son':'Last','hafta':'weeks',
+'Telefondaki alışkanlıklara dokun, bugünkü halka burada eklenir':'Tap the habits on the phone and today’s link appears here',
+'Tamamlanan seri':'Completed streak','Boş gün':'Empty day',
+'Perşembe, 5 Aralık':'Thursday, 5 December','Günaydın, Deniz':'Hello, Deniz','21 günlük seri':'21-day streak','En uzun serine 4 gün kaldı':'4 days to your longest streak',
+'Bugünün alışkanlıkları':'Today’s habits','Bugün':'Today','İstatistik':'Stats','Takvim':'Calendar','Arkadaşlar':'Friends',
+'Kurulum bir dakika, günlük kullanım on saniye.':'One minute to set up, ten seconds a day to use.',
+'Su iç':'Drink water','Kitap oku':'Read','Erken kalk':'Wake up early','Yürüyüş':'Walk','Dil çalış':'Study a language','Meditasyon':'Meditate','Ekransız saat':'Screen-free hour',
+'Birkaç alışkanlık seç':'Pick a few habits','Hazır listeden seç ya da kendin yaz. Az başlamak işe yarar: üç alışkanlık yeterli.':'Choose from the list or write your own. Starting small works: three habits are enough.',
+'30 dakika · 18:45':'30 minutes · 18:45','Her gün tek dokunuşla işaretle':'Tick it off with one tap a day',
+'Uygulamadan ya da ana ekran widget’ından. Unutursan akşam bir kez hatırlatır.':'From the app or the home screen widget. If you forget, it reminds you once in the evening.',
+'7 gün':'7 days','Seri kendiliğinden uzar':'The streak grows by itself',
+'Ardışık günler birleşip zincire dönüşür. Zinciri görmek, bırakmamak için en iyi hatırlatma.':'Consecutive days join into a chain. Seeing the chain is the best reminder not to quit.',
+'Takip etmesi kolay, bırakması zor':'Easy to track, hard to drop',
+'Ritim liste uygulaması değil. Gününe sığan birkaç alışkanlığı seçersin, gerisini seriler halleder.':'Ritim is not a to-do list. You pick a few habits that fit your day, and the streaks take care of the rest.',
+'Bir günü kaçırmak zinciri koparmaz':'Missing one day doesn’t break the chain',
+'University College London’dan Lally ve arkadaşları, 96 gönüllünün yeni bir alışkanlığı her gün tekrarlarken bunun ne zaman otomatikleştiğini 12 hafta boyunca izledi.':'Lally and colleagues at University College London followed 96 volunteers for 12 weeks as they repeated a new habit every day, tracking when it became automatic.',
+'Ortanca süre':'Median time','66 gün':'66 days','Kişiden kişiye':'Person to person','18–254 gün':'18–254 days','Tek gün kaçırmak':'Missing a single day','Süreci anlamlı biçimde etkilemedi':'Did not materially affect the process',
+'Kaynak: Lally, van Jaarsveld, Potts ve Wardle (2010), “How are habits formed: Modelling habit formation in the real world”,':'Source: Lally, van Jaarsveld, Potts and Wardle (2010), “How are habits formed: Modelling habit formation in the real world”,',
+'Ritim’in “dondurma” hakkı bu yüzden var: kötü bir gün, aylarca süren emeği silmemeli.':'That is why Ritim has streak freezes: one bad day shouldn’t erase months of effort.',
+'Eğriler çalışmadaki modelin biçimine göre çizilmiş temsili örneklerdir, katılımcı verisi değildir.':'The curves are illustrations drawn in the shape of the study’s model, not participant data.',
+'Uygulamanın içinden':'Inside the app','Dört ekran, hepsi tek dokunuş uzağında. Kaydırarak göz at.':'Four screens, each one tap away. Scroll to take a look.',
+'Aralık takvimi':'December calendar','Takvim ısı haritası':'Calendar heat map','Ayın hangi günleri güçlü geçti, tek bakışta görürsün.':'See at a glance which days of the month went well.',
+'Bu hafta tamamlama':'Completed this week','Haftalık özet':'Weekly summary','Her pazar akşamı hangi alışkanlığın geride kaldığını söyler.':'Every Sunday evening it tells you which habit fell behind.',
+'Seri ortakların':'Your streak partners','Ece · Kitap okuma':'Ece · Reading','34 gün':'34 days','Mert · Koşu':'Mert · Running','12 gün':'12 days','Selin · Meditasyon':'Selin · Meditation','48 gün':'48 days',
+'Seri ortakları':'Streak partners','Bir arkadaşınla aynı alışkanlığı paylaş, birbirinizi hatırlatın.':'Share a habit with a friend and keep each other on track.',
+'Hatırlatıcı':'Reminder','Akıllı hatırlatıcılar':'Smart reminders','İşaretlemediğin alışkanlığı yalnızca bir kez, nazikçe hatırlatır.':'It reminds you of an unticked habit just once, gently.',
+'Ücretsiz başla, istersen büyüt':'Start free, grow when you want','Temel takip her zaman ücretsiz. Plus, daha fazla alışkanlık ve ayrıntılı istatistik ekler.':'Basic tracking is always free. Plus adds more habits and detailed stats.',
+'Ücretsiz':'Free','0 TL':'₺0','Ücretsiz indir':'Download free','14 gün ücretsiz dene':'14-day free trial','49 TL':'₺49','/ ay':'/ month','Plus\'ı dene':'Try Plus',
+'Sık sorulanlar':'Frequently asked questions','Cevabını bulamadığın soru için destek@ritim.app adresine yazabilirsin.':'Can’t find your answer? Write to destek@ritim.app.',
+'Zincirin ilk halkası bugün':'The first link of the chain is today','Ritim\'i indir, ilk alışkanlığını seç ve bu akşam ilk işaretini koy.':'Download Ritim, pick your first habit and make your first tick tonight.',
+'Küçük adımlar için alışkanlık takibi.':'Habit tracking for small steps.','Ürün':'Product','Destek':'Support','Yazarlar':'Authors (Yazarlar)',
+'Ritim hayali bir uygulamadır; sayfadaki ad, fiyat, kişi ve iletişim bilgileri örnektir.':'Ritim is a fictional app; the names, prices, people and contact details on this page are samples.',
+'Ana menü':'Main menu','Son haftaların alışkanlık serileri':'Habit streaks of recent weeks',
+'Ritim demosu: Bugün ekranı. Alışkanlıklara dokunarak işaretleyebilirsin.':'Ritim demo: Today screen. Tap a habit to tick it off.',
+'Önceki ekran':'Previous screen','Sonraki ekran':'Next screen','Uygulama ekranları, oklarla kaydırılır':'App screens, scroll with the arrow keys',
+'Otomatiklik eğrisi: tekrarlandıkça yükselip düzleşiyor; ortanca kişi yaklaşık 66. günde düzlüğe ulaşıyor, araya giren tek kaçırılmış gün eğriyi bozmuyor.':'Automaticity curve: it rises with repetition and levels off; the median person reaches the plateau around day 66, and a single missed day does not break the curve.',
+'Dil':'Language'};
+const DATA={
+tr:{habits:[["Su iç","8 bardak"],["Kitap oku","20 sayfa"],["Yürüyüş","30 dakika"],["Meditasyon","10 dakika"],["Ekransız saat","22:00 sonrası"]],
+ days:n=>`${n} gün`,pct:p=>`%${p}`,
+ live:(h,ok,d,s)=>`${h} ${ok?'tamamlandı':'geri alındı'}. Bugün ${d}/5. Seri ${s} gün.`,
+ feats:[['Seri zinciri','Kaçırmadığın her gün zinciri uzatır. Bir gün kaçarsa “dondurma” hakkınla serini koruyabilirsin.'],['On saniyelik giriş','Ana ekran widget’ından tek dokunuşla işaretle; uygulamayı açman bile gerekmez.'],['Anlaşılır istatistik','Haftalık tamamlama oranı, en güçlü gün ve en uzun seri; fazlası yok.'],['Veriler sende','Kayıtların cihazında tutulur; yedekleme isteğe bağlı ve şifrelidir.']],
+ free:['5 alışkanlığa kadar','Seri zinciri ve widget','Günlük hatırlatıcı','Son 30 günün istatistiği'],
+ plus:['Sınırsız alışkanlık','Aylık seri dondurma hakkı','Tüm zamanların istatistiği','Seri ortakları ve şifreli yedekleme'],
+ curve:{y:'Otomatiklik',x:'gün',med:'66. gün: ortanca kişi',miss:'kaçırılan gün',slow:'en yavaş: 254 gün',fast:'en hızlı: 18 gün'},
+ title:'Ritim Alışkanlık Uygulaması',
+ faq:null},
+en:{habits:[["Drink water","8 glasses"],["Read","20 pages"],["Walk","30 minutes"],["Meditate","10 minutes"],["Screen-free hour","after 22:00"]],
+ days:n=>`${n} ${n===1?'day':'days'}`,pct:p=>`${p}%`,
+ live:(h,ok,d,s)=>`${h} ${ok?'done':'undone'}. Today ${d}/5. Streak ${s} ${s===1?'day':'days'}.`,
+ feats:[['Streak chain','Every day you keep makes the chain longer. Miss a day and a streak freeze can protect it.'],['Ten-second check-in','Tick it off with one tap from the home screen widget; you don’t even need to open the app.'],['Clear stats','Weekly completion rate, your strongest day and your longest streak; nothing more.'],['Your data stays yours','Your records stay on your device; backup is optional and encrypted.']],
+ free:['Up to 5 habits','Streak chain and widget','Daily reminder','Stats for the last 30 days'],
+ plus:['Unlimited habits','A monthly streak freeze','All-time stats','Streak partners and encrypted backup'],
+ curve:{y:'Automaticity',x:'days',med:'Day 66: median person',miss:'missed day',slow:'slowest: 254 days',fast:'fastest: 18 days'},
+ title:'Ritim Habit Tracker App',
+ faq:[['Is Ritim really free?','Yes. Tracking up to five habits, streaks, the widget and reminders are free with no time limit.'],
+ ['If I miss a day, does my streak reset?','The missed day stays empty and the streak ends there. With Plus you get one streak freeze a month to skip a day without breaking it.'],
+ ['Which phones does it work on?','It works on iPhone and Android phones. The home screen widget is on both, and you can use two phones with the same account.'],
+ ['Can I use it without an internet connection?','Yes. Ticking off, streaks and stats all work offline. If backup is on, your records sync when you are back online.'],
+ ['Does it work with Apple Health or Health Connect?','With Plus, yes. Habits like steps, walking and sleep can be ticked off automatically from Apple Health or Android’s Health Connect. You choose which data is read.'],
+ ['Where is my data stored?','By default, only on your phone. If you turn on backup, your records are stored encrypted and you can delete them at any time.'],
+ ['Can I export my data?','Yes, on the free plan too. In Settings you can export your full history as a CSV or JSON file and take it to another app.'],
+ ['How is my personal data handled under KVKK?','Ritim processes only what the service needs; your data is never sold or used for ads. You can use your KVKK rights to information, correction and deletion by writing to destek@ritim.app.'],
+ ['How do I cancel Plus?','With one tap in your App Store or Google Play subscription settings. After you cancel, Plus stays on until the end of the billing period.']]}};
+const ld=JSON.parse(document.getElementById('ld').textContent);
+DATA.tr.faq=ld[1].mainEntity.map(q=>[q.name,q.acceptedAnswer.text]);
+const metaDesc=document.querySelector('meta[name=description]'),descTR=metaDesc.content,descEN='Ritim is a mobile app that lets you tick off your habits in ten seconds a day. The days you keep turn into a streak. Start free.';
+/* record the Turkish text nodes and labels once, before anything else is drawn */
+const tnodes=[],anodes=[];
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,k=n.nodeValue.trim();if(k&&EN[k]!==undefined)tnodes.push([n,n.nodeValue,k])}
+document.querySelectorAll('[aria-label]').forEach(e=>{const k=e.getAttribute('aria-label');if(EN[k]!==undefined)anodes.push([e,k])})}
+let lang='tr';
+try{const saved=localStorage.getItem('ritim-lang');lang=saved==='en'||saved==='tr'?saved:((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en')}catch(e){lang=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en'}
+const D=()=>DATA[lang];
+
 const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const habits=[["Su iç","8 bardak",true],["Kitap oku","20 sayfa",true],["Yürüyüş","30 dakika",true],["Meditasyon","10 dakika",false],["Ekransız saat","22:00 sonrası",false]];
+const done0=[true,true,true,false,false];
 const times=["08:30","13:00","18:45","21:00","22:00"];
 /* streak board: seeded, believable history; today is the last column */
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const rate=[.92,.8,.7,.55,.45];
 const DAYS=56;
-const hist=habits.map(([n],h)=>{const a=[];for(let d=0;d<DAYS;d++)a.push(rnd()<rate[h]);a[DAYS-1]=habits[h][2];if(h===0){for(let d=DAYS-21;d<DAYS;d++)a[d]=true;a[DAYS-22]=false}return a});
+const hist=done0.map((ok,h)=>{const a=[];for(let d=0;d<DAYS;d++)a.push(rnd()<rate[h]);a[DAYS-1]=ok;if(h===0){for(let d=DAYS-21;d<DAYS;d++)a[d]=true;a[DAYS-22]=false}return a});
+const streak=a=>{let s=0,i=a.length-1;if(!a[i])i--;for(;i>=0&&a[i];i--)s++;return s};
 
 const tasks=document.getElementById('tasks');
-const paintTasks=()=>{tasks.innerHTML=habits.map(([n,d],i)=>{const ok=hist[i][DAYS-1];return`<li><button type="button" aria-pressed="${ok}" data-i="${i}"><span class="tick">${ok?'<svg style="color:#fff" aria-hidden="true"><use href="#chk"/></svg>':''}</span><div><b>${n}</b><em>${d}</em></div><time>${times[i]}</time></button></li>`}).join('')};
+const paintTasks=()=>{tasks.innerHTML=D().habits.map(([n,d],i)=>{const ok=hist[i][DAYS-1];return`<li><button type="button" aria-pressed="${ok}" data-i="${i}"><span class="tick">${ok?'<svg style="color:#fff" aria-hidden="true"><use href="#chk"/></svg>':''}</span><div><b>${n}</b><em>${d}</em></div><time>${times[i]}</time></button></li>`}).join('')};
 
-const feats=[
-['<path d="M4 17c3-8 6-8 8 0s5 8 8-10"/>','Seri zinciri','Kaçırmadığın her gün zinciri uzatır. Bir gün kaçarsa “dondurma” hakkınla serini koruyabilirsin.'],
-['<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>','On saniyelik giriş','Ana ekran widget’ından tek dokunuşla işaretle; uygulamayı açman bile gerekmez.'],
-['<path d="M5 20V10M12 20V4M19 20v-7"/>','Anlaşılır istatistik','Haftalık tamamlama oranı, en güçlü gün ve en uzun seri; fazlası yok.'],
-['<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>','Veriler sende','Kayıtların cihazında tutulur; yedekleme isteğe bağlı ve şifrelidir.']];
-document.getElementById('feat').innerHTML=feats.map(([p,t,d])=>`<div class="card"><div class="ic">${ico(p)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
-
+const featIcons=['<path d="M4 17c3-8 6-8 8 0s5 8 8-10"/>','<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>','<path d="M5 20V10M12 20V4M19 20v-7"/>','<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'];
 const li=t=>`<li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${t}</span></li>`;
-document.getElementById('free').innerHTML=['5 alışkanlığa kadar','Seri zinciri ve widget','Günlük hatırlatıcı','Son 30 günün istatistiği'].map(li).join('');
-document.getElementById('plus').innerHTML=['Sınırsız alışkanlık','Aylık seri dondurma hakkı','Tüm zamanların istatistiği','Seri ortakları ve şifreli yedekleme'].map(li).join('');
+const faqBox=document.getElementById('faq');
+const paintStatic=()=>{
+document.getElementById('feat').innerHTML=D().feats.map(([t,d],i)=>`<div class="card"><div class="ic">${ico(featIcons[i])}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('free').innerHTML=D().free.map(li).join('');
+document.getElementById('plus').innerHTML=D().plus.map(li).join('');
+faqBox.textContent='';
+D().faq.forEach(([q,a],i)=>{const d=document.createElement('details');if(!i)d.open=true;const sm=document.createElement('summary');sm.textContent=q;const p=document.createElement('p');p.textContent=a;d.append(sm,p);faqBox.append(d)})};
 
-const faq=[
-['Ritim gerçekten ücretsiz mi?','Evet. Beş alışkanlığa kadar takip, seriler, widget ve hatırlatıcılar ücretsiz sürümde süresiz olarak var.'],
-['Bir günü kaçırırsam serim sıfırlanır mı?','Kaçırdığın gün boş kalır ve seri orada biter. Plus’ta her ay bir “dondurma” hakkın olur; o gün seriyi bozmadan atlayabilirsin.'],
-['Verilerim nerede tutuluyor?','Varsayılan olarak yalnızca telefonunda. Yedeklemeyi açarsan kayıtların şifrelenerek saklanır ve istediğin an silebilirsin.'],
-['Plus aboneliğini nasıl iptal ederim?','App Store veya Google Play abonelik ayarlarından tek dokunuşla. İptal ettiğinde dönem sonuna kadar Plus açık kalır.']];
-document.getElementById('faq').innerHTML=faq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
-
-const streak=a=>{let s=0,i=a.length-1;if(!a[i])i--;for(;i>=0&&a[i];i--)s++;return s};
 const rows=document.getElementById('rows');
-rows.innerHTML=habits.map(([n],h)=>`<div class="row"><span class="nm">${n}</span><div class="strip"><svg aria-hidden="true"></svg></div><span class="st">${streak(hist[h])} gün</span></div>`).join('');
-const sts=[...rows.querySelectorAll('.st')];
-const svgs=[...rows.querySelectorAll('svg')];
+rows.innerHTML=hist.map(()=>`<div class="row"><span class="nm"></span><div class="strip"><svg aria-hidden="true"></svg></div><span class="st"></span></div>`).join('');
+const nms=[...rows.querySelectorAll('.nm')],sts=[...rows.querySelectorAll('.st')],svgs=[...rows.querySelectorAll('svg')];
 const draw=()=>{
 const W=svgs[0].parentNode.clientWidth;
 const n=W<420?28:W<640?42:DAYS;
@@ -374,31 +463,42 @@ const ro=new ResizeObserver(draw);ro.observe(rows);
 
 /* habit curve: y = 1 - exp(-t/k); k chosen so 95% is reached at 18, 66 and 254 days */
 const cv=document.querySelector('#curve svg');
-const drawCurve=()=>{const W=cv.clientWidth,H=cv.clientHeight,ml=16,mr=16,mt=64,mb=56,T=260;
+const drawCurve=()=>{const C=D().curve,W=cv.clientWidth,H=cv.clientHeight,ml=16,mr=16,mt=64,mb=56,T=260;
 const X=t=>ml+(W-ml-mr)*t/T,Y=v=>mt+(H-mt-mb)*(1-v);
 const path=(k,gap)=>{let d='',pen=false;for(let t=0;t<=T;t+=2){let v=1-Math.exp(-t/k);if(gap&&t>gap&&t<gap+4){pen=false;continue}if(gap&&t>=gap+4)v=1-Math.exp(-(t-3)/k);d+=(pen?'L':'M')+X(t).toFixed(1)+' '+Y(v).toFixed(1);pen=true}return d};
 const narrow=W<520,ticks=narrow?[0,100,200]:[0,50,100,150,200,250];
 let o=`<line x1="${ml}" x2="${W-mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-width="2"/>`;
 o+=ticks.map(t=>`<text x="${X(t)}" y="${Y(0)+22}" text-anchor="${t?'middle':'start'}">${t}</text>`).join('');
-o+=`<text x="${W-mr}" y="${Y(0)+44}" text-anchor="end">gün</text><text x="${ml}" y="${mt-40}">Otomatiklik</text>`;
+o+=`<text x="${W-mr}" y="${Y(0)+44}" text-anchor="end">${C.x}</text><text x="${ml}" y="${mt-40}">${C.y}</text>`;
 o+=`<rect x="${X(18)}" y="${Y(0)-6}" width="${X(254)-X(18)}" height="6" rx="3" fill="var(--track)"/>`;
 o+=`<path d="${path(6)}" fill="none" stroke="var(--deep)" stroke-width="2.5" opacity=".55"/><path d="${path(84.7)}" fill="none" stroke="var(--deep)" stroke-width="2.5" opacity=".55"/>`;
 o+=`<path d="${path(22,34)}" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round"/>`;
 o+=`<line x1="${X(66)}" x2="${X(66)}" y1="${Y(.95)}" y2="${Y(0)}" stroke="var(--green)" stroke-width="2" stroke-dasharray="4 5"/><circle cx="${X(66)}" cy="${Y(.95)}" r="7" fill="var(--green)"/>`;
-o+=`<text class="k" x="${X(66)+12}" y="${Y(.95)+28}">66. gün: ortanca kişi</text>`;
-if(!narrow)o+=`<text x="${X(35)+12}" y="${Y(1-Math.exp(-35/22))+26}">kaçırılan gün</text>`;
-if(!narrow)o+=`<text x="${X(250)}" y="${Y(1-Math.exp(-250/84.7))+24}" text-anchor="end">en yavaş: 254 gün</text><text x="${X(18)}" y="${Y(1)-12}">en hızlı: 18 gün</text>`;
+o+=`<text class="k" x="${X(66)+12}" y="${Y(.95)+28}">${C.med}</text>`;
+if(!narrow)o+=`<text x="${X(35)+12}" y="${Y(1-Math.exp(-35/22))+26}">${C.miss}</text>`;
+if(!narrow)o+=`<text x="${X(250)}" y="${Y(1-Math.exp(-250/84.7))+24}" text-anchor="end">${C.slow}</text><text x="${X(18)}" y="${Y(1)-12}">${C.fast}</text>`;
 cv.innerHTML=o};
 const ro2=new ResizeObserver(drawCurve);ro2.observe(cv.parentNode);
 
 /* small screenshots */
 let hs=3;const hr=()=>(hs=hs*16807%2147483647)/2147483647;
 document.getElementById('heat').innerHTML=Array.from({length:35},(_,i)=>{if(i<6||i>30)return'<i style="visibility:hidden"></i>';const v=hr();return`<i class="${v>.7?'c':v>.45?'b':v>.25?'a':''}"></i>`}).join('');
-const paintBars=()=>{document.getElementById('bars').innerHTML=habits.map(([n],h)=>{const p=Math.round(hist[h].slice(-7).filter(Boolean).length/7*100);return`<div><span>${n}</span><s style="width:${p}%"></s><span>%${p}</span></div>`}).join('')};
+const paintBars=()=>{document.getElementById('bars').innerHTML=D().habits.map(([n],h)=>{const p=Math.round(hist[h].slice(-7).filter(Boolean).length/7*100);return`<div><span>${n}</span><s style="width:${p}%"></s><span>${D().pct(p)}</span></div>`}).join('')};
 const arc=document.getElementById('arc'),ringTxt=document.getElementById('ringTxt'),live=document.getElementById('live');
-const update=()=>{const done=hist.filter(a=>a[DAYS-1]).length;arc.setAttribute('stroke-dasharray',`${(150.8*done/5).toFixed(1)} 150.8`);ringTxt.textContent=`${done}/5`;sts.forEach((e,h)=>e.textContent=`${streak(hist[h])} gün`);paintTasks();paintBars();draw()};
-tasks.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;hist[i][DAYS-1]=!hist[i][DAYS-1];update();const nb=tasks.querySelector(`[data-i="${i}"]`);nb&&nb.focus();const done=hist.filter(a=>a[DAYS-1]).length;live.textContent=`${habits[i][0]} ${hist[i][DAYS-1]?'tamamlandı':'geri alındı'}. Bugün ${done}/5. Seri ${streak(hist[i])} gün.`});
-update();
+const update=()=>{const done=hist.filter(a=>a[DAYS-1]).length;arc.setAttribute('stroke-dasharray',`${(150.8*done/5).toFixed(1)} 150.8`);ringTxt.textContent=`${done}/5`;nms.forEach((e,h)=>e.textContent=D().habits[h][0]);sts.forEach((e,h)=>e.textContent=D().days(streak(hist[h])));paintTasks();paintBars();draw()};
+tasks.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;hist[i][DAYS-1]=!hist[i][DAYS-1];update();const nb=tasks.querySelector(`[data-i="${i}"]`);nb&&nb.focus();const done=hist.filter(a=>a[DAYS-1]).length;live.textContent=D().live(D().habits[i][0],hist[i][DAYS-1],done,streak(hist[i]))});
+
+/* language switch */
+const langBtns=[...document.querySelectorAll('[data-lang]')];
+const setLang=(l,save)=>{lang=l;
+tnodes.forEach(([n,orig,k])=>{n.nodeValue=l==='en'?orig.replace(k,EN[k]):orig});
+anodes.forEach(([e,k])=>e.setAttribute('aria-label',l==='en'?EN[k]:k));
+document.documentElement.lang=l;document.title=D().title;metaDesc.content=l==='en'?descEN:descTR;
+langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+paintStatic();update();drawCurve();live.textContent='';
+if(save){try{localStorage.setItem('ritim-lang',l)}catch(e){}}};
+langBtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+setLang(lang,false);
 
 const sc=document.getElementById('shots');
 const step=dir=>{const c=sc.querySelector('.shot');sc.scrollBy({left:dir*(c.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
